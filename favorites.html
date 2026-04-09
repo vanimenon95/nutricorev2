@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites – NUTRICORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="favorites">
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">NUTRI<span>CORE</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="grocery.html">🛒 Grocery</a>
+      <a href="favorites.html" class="active">❤️ Favorites</a>
+      <a href="progress.html">📊 Progress</a>
+    </div>
+    <div class="nav-right">
+      <span class="user-badge">👤 <span class="user-name"></span></span>
+      <button id="darkToggle" class="dark-toggle">🌙</button>
+      <button class="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="favorites-page fade-in">
+    <div class="page-header">
+      <h1>❤️ Your Favorite Meals</h1>
+      <p>Meals you've loved and saved for quick access.</p>
+    </div>
+    <div class="favorites-grid" id="favoritesGrid">Loading…</div>
+  </div>
+
+  <!-- Recipe Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-box glass">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" onclick="UI.closeModal()">✕</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-section-title">Ingredients</div>
+      <ul id="modalIngredients"></ul>
+      <div class="modal-section-title">Recipe Steps</div>
+      <div id="modalRecipe"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="diet.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

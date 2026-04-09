@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery List – NUTRICORE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="grocery">
+  <nav class="navbar">
+    <a href="dashboard.html" class="nav-brand">NUTRI<span>CORE</span></a>
+    <div class="nav-links">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="grocery.html" class="active">🛒 Grocery</a>
+      <a href="favorites.html">❤️ Favorites</a>
+      <a href="progress.html">📊 Progress</a>
+    </div>
+    <div class="nav-right">
+      <span class="user-badge">👤 <span class="user-name"></span></span>
+      <button id="darkToggle" class="dark-toggle">🌙</button>
+      <button class="logout-btn">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="grocery-page fade-in">
+    <div class="page-header">
+      <h1>🛒 Weekly Grocery List</h1>
+      <p>All ingredients you need for your 7-day meal plan, organized by category.</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="btn btn-ghost" onclick="window.print()">🖨️ Print List</button>
+      <button class="btn btn-sm btn-danger" onclick="clearChecked()">Clear Checked</button>
+    </div>
+    <div class="grocery-grid" id="groceryList">Loading…</div>
+  </div>
+
+  <!-- Recipe Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-box glass">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle"></div>
+        <button class="modal-close" onclick="UI.closeModal()">✕</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-section-title">Ingredients</div>
+      <ul id="modalIngredients"></ul>
+      <div class="modal-section-title">Steps</div>
+      <div id="modalRecipe"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="storage.js"></script>
+  <script src="diet.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+  <script>
+    function clearChecked() {
+      Storage.saveGroceryChecked({});
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>
